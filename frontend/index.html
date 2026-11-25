@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriChem — Explainable Drug-Food Interaction Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2.2.0" />
+</head>
+
+<body>
+  <!-- =======================================================================
+       0. Landing Screen (Initial Public View)
+       ======================================================================= -->
+  <section class="landing-screen" id="landing-screen" aria-label="NutriChem Landing Page">
+    <!-- Faint organic background watermarks -->
+    <div class="landing-bg-decor top-right" aria-hidden="true"></div>
+    <div class="landing-bg-decor bottom-left" aria-hidden="true"></div>
+
+    <!-- 1. Top Navbar -->
+    <header class="landing-navbar">
+      <div class="landing-brand">
+        <span class="brand-hex-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M14 2.5L24 8.2V19.8L14 25.5L4 19.8V8.2L14 2.5Z" />
+            <circle cx="14" cy="14" r="2.8" />
+            <path d="M14 11.2V6.8M16.4 15.4L20.2 17.6M11.6 15.4L7.8 17.6" />
+          </svg>
+        </span>
+        <span class="landing-brand-text">NutriChem</span>
+      </div>
+
+      <div class="landing-actions">
+        <button type="button" class="btn-dark landing-login-btn" id="landing-login-btn">
+          Log in
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <main class="landing-hero">
+      <div class="landing-hero-container">
+        <!-- Left Column: Text & CTA -->
+        <div class="landing-left-col">
+          <span class="landing-eyebrow">DRUG-FOOD INTERACTION CHECKER</span>
+          <h1 class="landing-headline">Check if your food is safe to take with your medicine.</h1>
+          <p class="landing-subtitle">
+            NutriChem helps you check common prescription drugs and everyday foods to see if they can be taken together
+            or if they need to be spaced apart.
+          </p>
+          <button type="button" class="btn-dark landing-cta-btn" id="landing-get-started-btn">
+            <span>Get Started</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+
+        <!-- Right Column: Examples Card -->
+        <div class="landing-right-col">
+          <div class="card landing-examples-card">
+            <h2 class="examples-card-title">Common Interaction Examples</h2>
+            <div class="examples-list">
+              <!-- Example 1: Ciprofloxacin + Milk -->
+              <div class="example-row">
+                <div class="example-info">
+                  <span class="example-pair">Ciprofloxacin + Milk</span>
+                  <span class="example-mechanism">Calcium in milk prevents antibiotic absorption</span>
+                </div>
+                <span class="example-badge is-avoid">Avoid</span>
+              </div>
+
+              <!-- Example 2: Warfarin + Spinach -->
+              <div class="example-row">
+                <div class="example-info">
+                  <span class="example-pair">Warfarin + Spinach</span>
+                  <span class="example-mechanism">High Vitamin K decreases blood thinner effect</span>
+                </div>
+                <span class="example-badge is-caution">Caution</span>
+              </div>
+
+              <!-- Example 3: Metformin + Green Tea -->
+              <div class="example-row">
+                <div class="example-info">
+                  <span class="example-pair">Metformin + Green Tea</span>
+                  <span class="example-mechanism">No significant adverse interaction found</span>
+                </div>
+                <span class="example-badge is-safe">Safe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. Footer -->
+    <footer class="landing-footer">
+      <p>NutriChem &mdash; Smarter Insights. Safer Interactions.</p>
+    </footer>
+  </section>
+
+  <!-- =======================================================================
+       1. Initial Login / Patient Profile Setup Screen
+       ======================================================================= -->
+  <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title" hidden>
+    <!-- Background Decorative Graphics (Organic Blobs & Molecular Watermarks) -->
+    <div class="auth-bg-graphics" aria-hidden="true">
+      <!-- Top-Left Organic Blob -->
+      <svg class="auth-decor-blob blob-top-left" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M120 40C240 -20 380 30 430 140C480 250 420 370 330 430C240 490 110 470 40 390C-30 310 -20 180 20 110C50 60 80 50 120 40Z"
+          fill="rgba(36, 112, 122, 0.05)" />
+        <path
+          d="M90 70C190 20 310 60 360 150C410 240 370 340 290 390C210 440 100 420 40 350C-20 280 -10 170 30 110C50 80 70 75 90 70Z"
+          fill="rgba(26, 43, 33, 0.04)" />
+      </svg>
+
+      <!-- Bottom-Right Organic Blob -->
+      <svg class="auth-decor-blob blob-bottom-right" viewBox="0 0 520 520" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M400 120C470 200 490 320 440 400C390 480 270 510 180 480C90 450 30 360 40 260C50 160 140 80 230 50C310 20 350 70 400 120Z"
+          fill="rgba(36, 112, 122, 0.06)" />
+        <path
+          d="M360 150C420 220 440 310 400 380C360 450 260 470 180 440C100 410 50 340 60 250C70 170 150 100 230 80C290 60 320 100 360 150Z"
+          fill="rgba(39, 132, 94, 0.04)" />
+      </svg>
+
+      <!-- Left Molecular Watermark (Floating Hexagonal Ring Network) -->
+      <svg class="auth-decor-molecule molecule-left" viewBox="0 0 280 280" fill="none" stroke="rgba(27, 74, 90, 0.16)"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="60,50 100,28 140,50 140,95 100,118 60,95" />
+        <line x1="70" y1="56" x2="100" y2="39" />
+        <line x1="130" y1="56" x2="130" y2="89" />
+        <line x1="70" y1="89" x2="100" y2="107" />
+        <polygon points="140,50 180,28 220,50 220,95 180,118 140,95" />
+        <line x1="180" y1="39" x2="210" y2="56" />
+        <line x1="150" y1="89" x2="180" y2="107" />
+        <line x1="100" y1="118" x2="100" y2="160" />
+        <line x1="100" y1="160" x2="60" y2="182" />
+        <line x1="100" y1="160" x2="140" y2="182" />
+        <line x1="140" y1="182" x2="140" y2="230" />
+        <line x1="140" y1="230" x2="180" y2="252" />
+        <line x1="220" y1="50" x2="255" y2="30" />
+        <line x1="60" y1="50" x2="25" y2="30" />
+        <circle cx="60" cy="50" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="100" cy="28" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="140" cy="50" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="180" cy="28" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="220" cy="50" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="255" cy="30" r="4" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+        <circle cx="25" cy="30" r="4" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+        <circle cx="100" cy="160" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="60" cy="182" r="4" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+        <circle cx="140" cy="182" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="140" cy="230" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="180" cy="252" r="4.5" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+      </svg>
+
+      <!-- Right Molecular Watermark (Floating Structure) -->
+      <svg class="auth-decor-molecule molecule-right" viewBox="0 0 280 280" fill="none" stroke="rgba(27, 74, 90, 0.16)"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="140,60 180,83 180,128 140,150 100,128 100,83" />
+        <line x1="140" y1="71" x2="170" y2="88" />
+        <line x1="170" y1="123" x2="140" y2="140" />
+        <line x1="110" y1="123" x2="110" y2="88" />
+        <line x1="180" y1="83" x2="220" y2="60" />
+        <polygon points="220,60 255,80 255,120 220,140 185,120 185,80" />
+        <line x1="140" y1="150" x2="140" y2="195" />
+        <line x1="140" y1="195" x2="105" y2="215" />
+        <line x1="140" y1="195" x2="175" y2="215" />
+        <line x1="175" y1="215" x2="175" y2="255" />
+        <line x1="100" y1="83" x2="60" y2="60" />
+        <line x1="60" y1="60" x2="25" y2="80" />
+        <circle cx="140" cy="60" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="180" cy="83" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="180" cy="128" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="140" cy="150" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="100" cy="128" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="100" cy="83" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="220" cy="60" r="4" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+        <circle cx="255" cy="80" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="255" cy="120" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="105" cy="215" r="4" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+        <circle cx="175" cy="215" r="3.5" fill="rgba(36, 112, 122, 0.3)" stroke="none" />
+        <circle cx="175" cy="255" r="4.5" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+        <circle cx="25" cy="80" r="4" fill="rgba(36, 112, 122, 0.4)" stroke="none" />
+      </svg>
+    </div>
+
+    <div class="card auth-card">
+      <div class="auth-top-nav-row" style="margin-bottom: 12px;">
+        <button type="button" class="inline-action-link" id="auth-back-to-landing-btn"
+          style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; cursor: pointer; border: none; background: transparent; color: var(--accent-primary);">
+          &larr; Back to Home
+        </button>
+      </div>
+      <div class="auth-brand-header">
+        <div class="auth-hex-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" />
+            <circle cx="18" cy="18" r="3.6" />
+            <path d="M18 14.4V8.5M21.1 19.8L26.2 22.8M14.9 19.8L9.8 22.8" />
+          </svg>
+        </div>
+        <div>
+          <div class="auth-brand-name">NutriChem</div>
+          <span class="eyebrow-tag">EXPLAINABLE DRUG-FOOD INTERACTION HUB</span>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="auth-tabs-row" style="display: flex; gap: 8px; margin: 14px 0 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+        <button type="button" id="auth-tab-login" class="btn-ghost"
+          style="flex: 1; padding: 8px 12px; font-weight: 600; font-size: 0.88rem; border-radius: 6px; cursor: pointer; border: none; background: rgba(27,74,59,0.12); color: var(--accent-primary);">
+          Sign In (Returning User)
+        </button>
+        <button type="button" id="auth-tab-register" class="btn-ghost"
+          style="flex: 1; padding: 8px 12px; font-weight: 500; font-size: 0.88rem; border-radius: 6px; cursor: pointer; border: none; background: transparent; color: var(--text-muted);">
+          First Time / Register
+        </button>
+      </div>
+
+      <h1 class="auth-title" id="auth-title">Sign In to NutriChem</h1>
+      <p class="auth-subtitle" id="auth-subtitle">
+        Enter your credentials to access your personalized interaction hub and history.
+      </p>
+
+      <form id="profile-setup-form" class="auth-form" novalidate>
+        <!-- Username Field -->
+        <div class="field-group" id="auth-username-group">
+          <label for="user-name-input" class="field-label" id="auth-username-label">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21V19A4 4 0 0 0 16 15H8A4 4 0 0 0 4 19V21" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <input type="text" id="user-name-input" class="text-input" placeholder="e.g., ElenaVance"
+              autocomplete="username" minlength="3" maxlength="30" required />
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="field-group" id="auth-password-group">
+          <label for="user-password-input" class="field-label">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <input type="password" id="user-password-input" class="text-input" placeholder="••••••••"
+              autocomplete="current-password" minlength="6" required />
+          </div>
+        </div>
+
+        <!-- Confirm Password Field (Register Only) -->
+        <div class="field-group" id="auth-confirm-password-group" hidden>
+          <label for="user-confirm-password-input" class="field-label">Confirm Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <input type="password" id="user-confirm-password-input" class="text-input" placeholder="••••••••"
+              autocomplete="new-password" minlength="6" />
+          </div>
+        </div>
+
+        <!-- Age & Gender Fields (Register Only) -->
+        <div class="auth-two-col" id="auth-demographics-group" hidden>
+          <div class="field-group">
+            <label for="user-age-input" class="field-label">Age (Years)</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </span>
+              <input type="number" id="user-age-input" class="text-input" placeholder="e.g., 42" min="12" max="120" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="user-gender-input" class="field-label">Gender</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8V16M8 12H16" />
+                </svg>
+              </span>
+              <select id="user-gender-input" class="text-input select-input">
+                <option value="">Select gender...</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Non-binary">Non-binary</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-error-msg" id="auth-error-msg" role="alert" hidden></p>
+
+        <button type="submit" class="btn-primary auth-submit-btn" id="auth-submit-btn">
+          <span id="auth-submit-label">Sign In to NutriChem Hub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+
+        <!-- Toggle Mode Link -->
+        <div style="text-align: center; margin-top: 14px;">
+          <button type="button" class="inline-action-link" id="auth-toggle-mode-btn"
+            style="background: transparent; border: none; font-size: 0.85rem; color: var(--accent-primary); cursor: pointer; text-decoration: underline;">
+            First time here? Create an account &rarr;
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer-note">
+        <span class="mono-hint">LOCAL SESSION ONLY • ZERO EXTERNAL DATA TRANSMISSION</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. Main Application Shell (Revealed after Login/Setup)
+       ======================================================================= -->
+  <div class="app-shell" id="app-shell" hidden>
+    <!-- Dark green sidebar (#1A2B21) with NutriChem Hexagon Logo, Icon+Label Nav, and bottom Logout -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <button type="button" class="sidebar-brand" id="nav-brand-btn" title="NutriChem — Interaction Hub Home"
+          aria-label="NutriChem Home">
+          <span class="brand-hex-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2.5L24 8.2V19.8L14 25.5L4 19.8V8.2L14 2.5Z" />
+              <circle cx="14" cy="14" r="2.8" />
+              <path d="M14 11.2V6.8M16.4 15.4L20.2 17.6M11.6 15.4L7.8 17.6" />
+            </svg>
+          </span>
+          <span class="brand-text">NutriChem</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard Sections">
+        <button type="button" class="sidebar-btn is-active" id="nav-analyzer-btn" title="Interaction Analyzer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3L21 10.5V20A1 1 0 0 1 20 21H4A1 1 0 0 1 3 20V10.5Z" />
+            <path d="M9 21V13H15V21" />
+          </svg>
+          <span class="nav-label">Analyzer</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" id="nav-explorer-btn" title="Drug-wise Food Database">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="12" y1="3" x2="12" y2="21" />
+            <circle cx="8" cy="7.5" r="1" fill="currentColor" />
+            <circle cx="16" cy="7.5" r="1" fill="currentColor" />
+          </svg>
+          <span class="nav-label">Drug Explorer</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" id="nav-history-btn" title="Clinical History">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15.5 14" />
+          </svg>
+          <span class="nav-label">History</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" id="nav-analytics-btn" title="Session Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span class="nav-label">Analytics</span>
+        </button>
+
+        <button type="button" class="sidebar-btn" id="nav-docs-btn" title="Documentation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z" />
+            <line x1="9" y1="8" x2="16" y2="8" />
+            <line x1="9" y1="12" x2="14" y2="12" />
+          </svg>
+          <span class="nav-label">Docs</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-divider" aria-hidden="true"></div>
+        <button type="button" class="sidebar-btn sidebar-logout-btn" id="nav-logout-btn" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H9" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span class="nav-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area (#F8F4E9) -->
+    <main class="main-content is-initial" id="main-content">
+      <div class="workspace-container" id="workspace-container">
+
+        <!-- ===================================================================
+             SPA VIEW 1: Home / Analyzer View (Progressive Disclosure)
+             =================================================================== -->
+        <section class="spa-view is-active" id="view-analyzer" aria-label="Interaction Analyzer">
+          <!-- Multi-Modal Interaction Input Card (Only visible element on initial dashboard load) -->
+          <div class="card input-card" id="input-card" aria-labelledby="input-card-title">
+            <div class="input-card-header">
+              <div class="input-card-heading">
+                <div class="eyebrow-row">
+                  <span class="eyebrow-tag">EXPLAINABLE DRUG-FOOD INTERACTION HUB</span>
+                  <span class="patient-chip" id="patient-profile-chip"></span>
+                </div>
+                <h1 class="input-card-title" id="input-card-title">Multi-Modal Interaction Input</h1>
+              </div>
+
+              <div class="mode-switch" role="tablist" aria-label="Input Mode">
+                <button type="button" class="mode-tab is-active" id="mode-text-btn" role="tab" aria-selected="true"
+                  aria-controls="text-input-pane">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7V4H20V7" />
+                    <path d="M9 20H15" />
+                    <path d="M12 4V20" />
+                  </svg>
+                  <span>Text Input</span>
+                </button>
+                <button type="button" class="mode-tab" id="mode-webcam-btn" role="tab" aria-selected="false"
+                  aria-controls="webcam-input-pane">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M23 19A2 2 0 0 1 21 21H3A2 2 0 0 1 1 19V8A2 2 0 0 1 3 6H7L9 3H15L17 6H21A2 2 0 0 1 23 8Z" />
+                    <circle cx="12" cy="13" r="3.5" />
+                  </svg>
+                  <span>Webcam Capture</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="interaction-form" novalidate>
+              <!-- Standard Hybrid Text Input View -->
+              <div class="input-pane" id="text-input-pane" role="tabpanel">
+                <div class="dual-input-grid">
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label for="drug-input" class="field-label">Drug / Medication</label>
+                      <button type="button" class="inline-action-link" id="open-webcam-inline">
+                        Scan tablet via webcam
+                      </button>
+                    </div>
+                    <div class="input-wrapper">
+                      <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M10.5 20.5L20.5 10.5A4.95 4.95 0 0 0 13.5 3.5L3.5 13.5A4.95 4.95 0 0 0 10.5 20.5Z" />
+                          <line x1="8.5" y1="8.5" x2="15.5" y2="15.5" />
+                        </svg>
+                      </span>
+                      <input type="text" id="drug-input" class="text-input"
+                        placeholder="e.g., Atorvastatin, Warfarin, Ciprofloxacin..." list="drug-suggestions"
+                        autocomplete="off" />
+                    </div>
+                    <div class="chip-row" aria-label="Common Drugs">
+                      <button type="button" class="quick-chip" data-target="drug"
+                        data-value="Atorvastatin">Atorvastatin</button>
+                      <button type="button" class="quick-chip" data-target="drug"
+                        data-value="Warfarin">Warfarin</button>
+                      <button type="button" class="quick-chip" data-target="drug"
+                        data-value="Ciprofloxacin">Ciprofloxacin</button>
+                      <button type="button" class="quick-chip" data-target="drug" data-value="Ferrous Sulfate">Ferrous
+                        Sulfate</button>
+                      <button type="button" class="quick-chip" data-target="drug"
+                        data-value="Ibuprofen">Ibuprofen</button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label for="food-input" class="field-label">Food / Beverage Item</label>
+                      <span class="mono-hint">DIETARY SUBSTRATE</span>
+                    </div>
+                    <div class="input-wrapper">
+                      <span class="input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                        </svg>
+                      </span>
+                      <input type="text" id="food-input" class="text-input"
+                        placeholder="e.g., Grapefruit Juice, Spinach..." list="food-suggestions" autocomplete="off" />
+                    </div>
+                    <div class="chip-row" aria-label="Common Foods">
+                      <button type="button" class="quick-chip" data-target="food"
+                        data-value="Grapefruit Juice">Grapefruit
+                        Juice</button>
+                      <button type="button" class="quick-chip" data-target="food" data-value="Spinach">Spinach</button>
+                      <button type="button" class="quick-chip" data-target="food" data-value="Whole Milk">Whole
+                        Milk</button>
+                      <button type="button" class="quick-chip" data-target="food" data-value="Coffee">Coffee</button>
+                      <button type="button" class="quick-chip" data-target="food" data-value="Gala Apples">Gala
+                        Apples</button>
+                      <button type="button" class="quick-chip" data-target="food" data-value="Sweet Navel Oranges">Sweet
+                        Navel Oranges</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hybrid Webcam + Side-by-Side Food Input View -->
+              <div class="input-pane" id="webcam-input-pane" role="tabpanel" hidden>
+                <div class="webcam-hybrid-grid">
+                  <!-- Left: Live Webcam Feed & Tablet Snapshot -->
+                  <div class="webcam-stage-col">
+                    <div class="field-label-row">
+                      <span class="field-label">Tablet Visual Capture</span>
+                      <span class="mono-hint" id="camera-status-pill">INITIALIZING CAMERA</span>
+                    </div>
+
+                    <div class="camera-viewport" id="camera-viewport">
+                      <video id="webcam-video" autoplay playsinline muted></video>
+                      <canvas id="capture-canvas" class="capture-canvas" width="480" height="300" hidden></canvas>
+
+                      <div class="camera-reticle" id="camera-reticle" aria-hidden="true">
+                        <span class="reticle-corner tl"></span>
+                        <span class="reticle-corner tr"></span>
+                        <span class="reticle-corner bl"></span>
+                        <span class="reticle-corner br"></span>
+                        <span class="reticle-label">CENTER MEDICATION IN FRAME</span>
+                      </div>
+
+                      <div class="camera-fallback-overlay" id="camera-fallback-overlay" hidden>
+                        <p id="camera-fallback-msg">Camera permission unavailable. Please upload a clear photo of your medication label, blister pack, or bottle.</p>
+                        <div class="fallback-actions">
+                          <label class="btn-secondary-sm file-upload-label">
+                            Upload Medication Photo
+                            <input type="file" id="tablet-file-input" accept="image/*" hidden />
+                          </label>
+                        </div>
+                      </div>
+
+                      <div class="capture-flash" id="capture-flash" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="camera-controls-bar">
+                      <button type="button" class="btn-capture" id="snap-photo-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" />
+                          <circle cx="12" cy="12" r="4" fill="currentColor" />
+                        </svg>
+                        <span>Snap Medication Photo</span>
+                      </button>
+
+                      <button type="button" class="btn-outline-sm" id="retake-photo-btn" hidden>
+                        Scan Again
+                      </button>
+
+                      <label class="btn-outline-sm file-upload-label" title="Upload a medication photo">
+                        Upload Photo
+                        <input type="file" id="tablet-file-input-bar" accept="image/*" hidden />
+                      </label>
+                    </div>
+
+                    <!-- Detected Drug Readout & Interactive User Verification -->
+                    <div class="detected-drug-box" id="detected-drug-box">
+                      <div class="detected-drug-meta">
+                        <span class="mono-badge" id="vision-status-badge">AWAITING CAPTURE</span>
+                        <span class="detected-imprint" id="vision-imprint-text">Snap or upload a clear photo of your medication</span>
+                      </div>
+
+                      <!-- Multiple Candidates Selection (Shown when >1 drug detected) -->
+                      <div id="ocr-candidates-container" class="ocr-candidates-container" hidden>
+                        <span class="ocr-candidates-title">Multiple medications detected in image. Select one:</span>
+                        <div id="ocr-candidates-list" class="ocr-candidates-list"></div>
+                      </div>
+
+                      <!-- Real OCR Verification Card -->
+                      <div id="ocr-verification-card" class="ocr-verification-card" hidden>
+                        <div class="verification-summary">
+                          <div class="verification-row">
+                            <span class="verification-label">Detected Medication:</span>
+                            <strong class="verification-drug" id="verification-drug-name">—</strong>
+                          </div>
+                          <div class="verification-row">
+                            <span class="verification-label">Confidence:</span>
+                            <span class="verification-conf" id="verification-confidence-val">—</span>
+                          </div>
+                          <div class="verification-row">
+                            <span class="verification-label">Extracted Text:</span>
+                            <span class="verification-text" id="verification-extracted-text">—</span>
+                          </div>
+                          <p class="verification-prompt">Is this correct?</p>
+                        </div>
+                        <div class="verification-actions">
+                          <button type="button" class="btn-primary-sm" id="ocr-confirm-btn">
+                            Confirm
+                          </button>
+                          <button type="button" class="btn-secondary-sm" id="ocr-scan-again-btn">
+                            Scan Again
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Non-Medical / Invalid Medication Message Card -->
+                      <div id="ocr-error-card" class="ocr-error-card" hidden>
+                        <span class="ocr-error-msg" id="ocr-error-msg">No medication could be detected.</span>
+                        <button type="button" class="btn-outline-sm" id="ocr-error-retry-btn">Scan Again</button>
+                      </div>
+
+                      <input type="text" id="webcam-drug-input" class="text-input compact-input"
+                        placeholder="Confirmed medication will appear here..." list="drug-suggestions" autocomplete="off" />
+                    </div>
+                  </div>
+
+                  <!-- Right: Dedicated Food / Beverage Item directly next to live camera feed -->
+                  <div class="webcam-food-col">
+                    <div class="field-group full-height-field">
+                      <div class="field-label-row">
+                        <label for="webcam-food-input" class="field-label">Food / Beverage Item</label>
+                        <span class="mono-hint">LIVE CO-INPUT</span>
+                      </div>
+                      <p class="side-helper-text">
+                        Enter the food or drink while framing or snapping the drug tablet on the left.
+                      </p>
+
+                      <div class="input-wrapper">
+                        <span class="input-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                              d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                          </svg>
+                        </span>
+                        <input type="text" id="webcam-food-input" class="text-input"
+                          placeholder="Type food or beverage (e.g., Grapefruit Juice)..." list="food-suggestions"
+                          autocomplete="off" />
+                      </div>
+
+                      <div class="chip-row" aria-label="Quick Food Suggestions">
+                        <button type="button" class="quick-chip" data-target="food"
+                          data-value="Grapefruit Juice">Grapefruit Juice</button>
+                        <button type="button" class="quick-chip" data-target="food"
+                          data-value="Spinach">Spinach</button>
+                        <button type="button" class="quick-chip" data-target="food" data-value="Whole Milk">Whole
+                          Milk</button>
+                        <button type="button" class="quick-chip" data-target="food" data-value="Coffee">Coffee</button>
+                        <button type="button" class="quick-chip" data-target="food" data-value="Gala Apples">Gala
+                          Apples</button>
+                        <button type="button" class="quick-chip" data-target="food"
+                          data-value="Sweet Navel Oranges">Sweet
+                          Navel Oranges</button>
+                      </div>
+
+                      <div class="intake-context-box">
+                        <span class="mono-hint">SIMULTANEOUS WORKFLOW</span>
+                        <ul class="workflow-checklist">
+                          <li id="chk-tablet">
+                            <span class="chk-dot"></span>
+                            <span>Tablet visual or drug name ready</span>
+                          </li>
+                          <li id="chk-food">
+                            <span class="chk-dot"></span>
+                            <span>Food / beverage substrate entered</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inline Validation Message + Primary Action Footer -->
+              <div class="input-card-footer">
+                <div class="footer-left">
+                  <p class="form-error-msg" id="form-error-msg" role="alert" hidden></p>
+                  <span class="footer-meta-note" id="footer-meta-note">
+                    Enter a drug and food item, or use Webcam Capture to scan a tablet.
+                  </span>
+                </div>
+
+                <div class="footer-actions">
+                  <button type="button" class="btn-ghost" id="reset-analysis-btn" hidden>
+                    Clear Results
+                  </button>
+                  <button type="submit" class="btn-primary" id="analyze-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      <path d="M11 8V14M8 11H14" />
+                    </svg>
+                    <span>Analyze Interaction</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <datalist id="drug-suggestions">
+              <option value="Atorvastatin"></option>
+              <option value="Warfarin"></option>
+              <option value="Ciprofloxacin"></option>
+              <option value="Ferrous Sulfate"></option>
+              <option value="Ibuprofen"></option>
+              <option value="Metformin"></option>
+              <option value="Lisinopril"></option>
+              <option value="Amoxicillin"></option>
+              <option value="Levothyroxine"></option>
+              <option value="Simvastatin"></option>
+            </datalist>
+
+            <datalist id="food-suggestions">
+              <option value="Grapefruit Juice"></option>
+              <option value="Spinach"></option>
+              <option value="Whole Milk"></option>
+              <option value="Coffee"></option>
+              <option value="Gala Apples"></option>
+              <option value="Sweet Navel Oranges"></option>
+              <option value="Oatmeal"></option>
+              <option value="Avocado"></option>
+              <option value="Bananas"></option>
+              <option value="Red Wine"></option>
+              <option value="Aged Cheddar"></option>
+            </datalist>
+          </div>
+
+          <!-- Dynamically generated Results Grid (strictly hidden & empty on initial load) -->
+          <section id="results-section" class="results-grid" aria-label="Interaction Analysis Results"
+            aria-live="polite" hidden></section>
+        </section>
+
+        <!-- ===================================================================
+             SPA VIEW 2: Drug Explorer (Drug-Food Intelligence Explorer)
+             =================================================================== -->
+        <section class="spa-view" id="view-explorer" aria-label="Drug-Food Intelligence Explorer" hidden>
+          <!-- Explorer Header Card -->
+          <div class="card explorer-header-card">
+            <div class="explorer-header-main">
+              <div class="eyebrow-row">
+                <span class="eyebrow-tag">PHARMACOKINETIC KNOWLEDGE GRAPH</span>
+                <span class="patient-chip" id="explorer-patient-chip"></span>
+              </div>
+              <h1 class="explorer-title">Drug-Food Intelligence Explorer</h1>
+              <p class="explorer-subtitle">
+                Explore comprehensive drug-food interactions across clinical monographs and LightGBM cheminformatics predictions. Switch between Medication and Food perspectives, or click any card for in-depth SHAP explainability and alternatives.
+              </p>
+            </div>
+          </div>
+
+          <!-- Explorer Filter Controls Card -->
+          <div class="card explorer-controls-card">
+            <!-- Perspective Toggle Switch -->
+            <div class="explorer-mode-switch" style="display: flex; gap: 8px; margin-bottom: 14px;">
+              <button type="button" id="explorer-mode-drug" class="explorer-chip is-active" style="border-radius: 6px; padding: 7px 16px; font-weight: 600;">
+                Medication Perspective
+              </button>
+              <button type="button" id="explorer-mode-food" class="explorer-chip" style="border-radius: 6px; padding: 7px 16px; font-weight: 600;">
+                Food &amp; Bioactive Perspective
+              </button>
+            </div>
+
+            <div class="explorer-controls-grid">
+              <!-- Search Input Field -->
+              <div class="field-group">
+                <label for="explorer-drug-input" class="field-label" id="explorer-search-label">Medication Profile</label>
+                <div class="input-wrapper">
+                  <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M10.5 20.5L20.5 10.5A4.95 4.95 0 0 0 13.5 3.5L3.5 13.5A4.95 4.95 0 0 0 10.5 20.5Z">
+                      </path>
+                      <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line>
+                    </svg>
+                  </span>
+                  <input type="text" id="explorer-drug-input" class="text-input"
+                    placeholder="Search medication (e.g., Atorvastatin, Warfarin)..." list="explorer-drug-suggestions"
+                    autocomplete="off" value="Atorvastatin" />
+                  <datalist id="explorer-drug-suggestions">
+                    <option value="Atorvastatin"></option>
+                    <option value="Warfarin"></option>
+                    <option value="Ciprofloxacin"></option>
+                    <option value="Ferrous Sulfate"></option>
+                    <option value="Metformin"></option>
+                    <option value="Lisinopril"></option>
+                    <option value="Ibuprofen"></option>
+                    <option value="Levothyroxine"></option>
+                  </datalist>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Selection Chips Row -->
+            <div class="explorer-drug-chips" id="explorer-chips-container" aria-label="Quick Switch Preset">
+              <button type="button" class="explorer-chip is-active" data-drug="Atorvastatin">Atorvastatin</button>
+              <button type="button" class="explorer-chip" data-drug="Warfarin">Warfarin</button>
+              <button type="button" class="explorer-chip" data-drug="Ciprofloxacin">Ciprofloxacin</button>
+              <button type="button" class="explorer-chip" data-drug="Ferrous Sulfate">Ferrous Sulfate</button>
+              <button type="button" class="explorer-chip" data-drug="Metformin">Metformin</button>
+              <button type="button" class="explorer-chip" data-drug="Lisinopril">Lisinopril</button>
+              <button type="button" class="explorer-chip" data-drug="Ibuprofen">Ibuprofen</button>
+              <button type="button" class="explorer-chip" data-drug="Levothyroxine">Levothyroxine</button>
+            </div>
+          </div>
+
+          <!-- Evidence groups: no positive classification, label cautions, administration guidance -->
+          <div class="explorer-columns-grid" id="explorer-columns-grid">
+            <!-- Positive/safe classification is intentionally not inferred from label text. -->
+            <div class="explorer-column col-positive">
+              <div class="explorer-column-header">
+                <div class="col-title-group">
+                  <div class="col-icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="col-title">Food-related benefits</h2>
+                    <span class="col-status-badge is-safe">NOT INFERRED</span>
+                  </div>
+                </div>
+                <span class="col-count-pill" id="pos-count">0 items</span>
+              </div>
+              <div class="explorer-cards-container" id="explorer-col-positive"></div>
+            </div>
+
+            <!-- Explicit cautions found in retrieved product labels. -->
+            <div class="explorer-column col-negative">
+              <div class="explorer-column-header">
+                <div class="col-title-group">
+                  <div class="col-icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="15" y1="9" x2="9" y2="15"></line>
+                      <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="col-title">Label cautions</h2>
+                    <span class="col-status-badge is-unsafe">REVIEW LABEL</span>
+                  </div>
+                </div>
+                <span class="col-count-pill" id="neg-count">0 items</span>
+              </div>
+              <div class="explorer-cards-container" id="explorer-col-negative"></div>
+            </div>
+
+            <!-- Meal instructions and other administration guidance. -->
+            <div class="explorer-column col-neutral">
+              <div class="explorer-column-header">
+                <div class="col-title-group">
+                  <div class="col-icon-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <h2 class="col-title">Administration guidance</h2>
+                    <span class="col-status-badge is-neutral">MEAL &amp; TIMING INSTRUCTIONS</span>
+                  </div>
+                </div>
+                <span class="col-count-pill" id="neut-count">0 items</span>
+              </div>
+              <div class="explorer-cards-container" id="explorer-col-neutral"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       3. Floating AI Pharmacist Assistant (Bottom Right Corner)
+       ======================================================================= -->
+  <aside class="ai-pharmacist-container" aria-label="AI Pharmacist Assistant">
+    <!-- Floating Action Button (FAB) -->
+    <button type="button" class="ai-pharmacist-fab" id="ai-pharmacist-fab" title="Chat with AI Pharmacist"
+      aria-expanded="false" aria-controls="ai-pharmacist-window">
+      <span class="fab-pulse-ring" aria-hidden="true"></span>
+      <span class="fab-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          <path d="M12 7v6"></path>
+          <path d="M9 10h6"></path>
+        </svg>
+      </span>
+      <span class="fab-label">AI Pharmacist</span>
+      <span class="fab-status-dot" aria-hidden="true"></span>
+    </button>
+
+    <!-- Floating Chat Window / Drawer -->
+    <div class="ai-pharmacist-window" id="ai-pharmacist-window" hidden role="dialog" aria-modal="false"
+      aria-labelledby="ai-pharmacist-title">
+      <div class="ai-window-header">
+        <div class="ai-header-profile">
+          <div class="ai-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.58 3.25 3.93L10 14h4l-1.25-4.07A4.01 4.01 0 0 0 16 6a4 4 0 0 0-4-4z">
+              </path>
+              <path d="M6 18h12a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2z"></path>
+              <line x1="12" y1="17" x2="12" y2="19"></line>
+              <line x1="11" y1="18" x2="13" y2="18"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="ai-title-row">
+              <h3 class="ai-window-title" id="ai-pharmacist-title">AI Pharmacist</h3>
+              <span class="ai-status-badge">ONLINE</span>
+            </div>
+            <span class="ai-window-subtitle">Clinical Interaction &amp; Doubt Clarification</span>
+          </div>
+        </div>
+        <div class="ai-header-actions">
+          <button type="button" class="ai-window-close-btn" id="ai-pharmacist-close-btn"
+            aria-label="Minimize AI Pharmacist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ai-window-body">
+        <div class="ai-messages-stream" id="ai-messages-stream" role="log" aria-live="polite"></div>
+
+        <div class="ai-prompts-tray" id="ai-prompts-tray" aria-label="Suggested questions">
+          <span class="ai-prompts-hint">Common Clinical Inquiries:</span>
+          <div class="ai-prompt-chips">
+            <button type="button" class="ai-prompt-chip"
+              data-prompt="Why does grapefruit juice interact with statins?">Why does grapefruit block statins?</button>
+            <button type="button" class="ai-prompt-chip"
+              data-prompt="Can I drink milk or eat yogurt with Ciprofloxacin?">Can I drink milk with Cipro?</button>
+            <button type="button" class="ai-prompt-chip"
+              data-prompt="Which fruits are safe to eat while taking Warfarin?">Safe fruits with Warfarin?</button>
+            <button type="button" class="ai-prompt-chip"
+              data-prompt="How does orange juice improve iron supplement absorption?">How does Vitamin C help
+              iron?</button>
+            <button type="button" class="ai-prompt-chip" data-prompt="Is coffee safe to drink with Ibuprofen?">Is coffee
+              safe with Ibuprofen?</button>
+            <button type="button" class="ai-prompt-chip"
+              data-prompt="Why should I avoid high potassium foods like bananas with Lisinopril?">Why avoid bananas with
+              Lisinopril?</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="ai-window-footer" id="ai-chat-form">
+        <div class="ai-input-wrap">
+          <input type="text" id="ai-chat-input" class="ai-chat-input"
+            placeholder="Ask about medications, foods, or timing..." autocomplete="off" />
+          <button type="submit" class="ai-chat-send-btn" id="ai-chat-send-btn" aria-label="Send query">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <span class="ai-disclaimer">NutriChem AI provides clinical educational guidance. Always consult your
+          prescriber.</span>
+      </form>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       4. Non-blocking Slide-over Utility Drawers (Cabinet / History / Analytics / Docs)
+       ======================================================================= -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <!-- Cabinet Drawer (Maintained as quick pantry overlay) -->
+  <aside class="side-drawer" id="drawer-cabinet" aria-label="Medication and Pantry Cabinet" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow-tag">PERSONAL INVENTORY</span>
+        <h2>Medication &amp; Food Cabinet</h2>
+      </div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">Store regular prescriptions and daily foods to prefill the Interaction Hub in one click.
+      </p>
+
+      <div class="cabinet-add-row">
+        <input type="text" id="cabinet-add-input" class="text-input compact-input"
+          placeholder="Add drug or food item..." />
+        <select id="cabinet-type-select" class="sim-select" aria-label="Item type">
+          <option value="drug">Drug</option>
+          <option value="food">Food</option>
+        </select>
+        <button type="button" class="btn-secondary-sm cabinet-add-btn" id="cabinet-add-btn">Add</button>
+      </div>
+
+      <div class="cabinet-group">
+        <h3>Active Medications</h3>
+        <div class="cabinet-list" id="cabinet-drugs-list"></div>
+      </div>
+
+      <div class="cabinet-group">
+        <h3>Frequent Foods &amp; Beverages</h3>
+        <div class="cabinet-list" id="cabinet-foods-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- History Drawer -->
+  <aside class="side-drawer" id="drawer-history" aria-label="Quick Clinical Cases and History" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow-tag">CLINICAL BENCHMARKS</span>
+        <h2>Quick Cases &amp; History</h2>
+      </div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p class="drawer-intro">Select a benchmark interaction to test the 3-State Risk Gauge and Molecular Attention
+        Heatmap:</p>
+      <div class="benchmark-list" id="benchmark-list">
+        <button type="button" class="benchmark-item" data-drug="Atorvastatin" data-food="Grapefruit Juice">
+          <span class="risk-dot is-unsafe"></span>
+          <div>
+            <strong>Atorvastatin + Grapefruit Juice</strong>
+            <span class="mono-hint">UNSAFE • CYP3A4 SUICIDE INHIBITION</span>
+          </div>
+        </button>
+        <button type="button" class="benchmark-item" data-drug="Warfarin" data-food="Spinach">
+          <span class="risk-dot is-unsafe"></span>
+          <div>
+            <strong>Warfarin + Spinach</strong>
+            <span class="mono-hint">UNSAFE • VKORC1 VITAMIN K ANTAGONISM</span>
+          </div>
+        </button>
+        <button type="button" class="benchmark-item" data-drug="Ciprofloxacin" data-food="Whole Milk">
+          <span class="risk-dot is-unsafe"></span>
+          <div>
+            <strong>Ciprofloxacin + Whole Milk</strong>
+            <span class="mono-hint">UNSAFE • CA²⁺ LUMINAL CHELATION</span>
+          </div>
+        </button>
+        <button type="button" class="benchmark-item" data-drug="Ibuprofen" data-food="Coffee">
+          <span class="risk-dot is-neutral"></span>
+          <div>
+            <strong>Ibuprofen + Coffee</strong>
+            <span class="mono-hint">NEUTRAL • MINOR TMAX ACCELERATION</span>
+          </div>
+        </button>
+        <button type="button" class="benchmark-item" data-drug="Atorvastatin" data-food="Oatmeal">
+          <span class="risk-dot is-neutral"></span>
+          <div>
+            <strong>Atorvastatin + Oatmeal</strong>
+            <span class="mono-hint">NEUTRAL • BIOEQUIVALENT AUC (&gt;92%)</span>
+          </div>
+        </button>
+        <button type="button" class="benchmark-item" data-drug="Ferrous Sulfate" data-food="Sweet Navel Oranges">
+          <span class="risk-dot is-safe"></span>
+          <div>
+            <strong>Ferrous Sulfate + Sweet Navel Oranges</strong>
+            <span class="mono-hint">SAFE • ASCORBATE FE²⁺ SYNERGY</span>
+          </div>
+        </button>
+        <button type="button" class="benchmark-item" data-drug="Warfarin" data-food="Gala Apples">
+          <span class="risk-dot is-safe"></span>
+          <div>
+            <strong>Warfarin + Gala Apples</strong>
+            <span class="mono-hint">SAFE • NEGLIGIBLE PHYLLOQUINONE</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="history-section" id="session-history-container">
+        <h3>Session History</h3>
+        <p class="empty-history-note" id="empty-history-note">No analyses run in this session yet.</p>
+        <div class="history-list" id="history-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Analytics Drawer -->
+  <aside class="side-drawer" id="drawer-analytics" aria-label="Session Analytics" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow-tag">TELEMETRY SUMMARY</span>
+        <h2>Interaction Analytics</h2>
+      </div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body" id="analytics-drawer-body">
+      <div class="analytics-summary-grid" id="analytics-summary-grid"></div>
+    </div>
+  </aside>
+
+  <!-- Docs Drawer -->
+  <aside class="side-drawer" id="drawer-docs" aria-label="Explainability Documentation" hidden>
+    <div class="drawer-header">
+      <div>
+        <span class="eyebrow-tag">SYSTEM ARCHITECTURE</span>
+        <h2>NutriChem Docs</h2>
+      </div>
+      <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body info-drawer-content">
+      <div class="info-block">
+        <h3>3-State Clinical Risk Gauge</h3>
+        <p>Interactions are stratified across three deterministic clinical vectors:</p>
+        <ul>
+          <li><span class="mono-pill is-unsafe">LEFT (-60°)</span> Negative / Unsafe pharmacokinetic or pharmacodynamic
+            conflict requiring avoidance or clinical spacing.</li>
+          <li><span class="mono-pill is-neutral">CENTER (0°)</span> Neutral / Non-significant modulation where systemic
+            exposure remains clinically bioequivalent.</li>
+          <li><span class="mono-pill is-safe">RIGHT (+60°)</span> Safe / Compatible or positive synergistic
+            co-administration.</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Drug Explorer (Drug-wise Food Database)</h3>
+        <p>A multi-column directory organizing food interactions into Positive, Negative, and Non-Significant columns,
+          with exact interacting compounds in JetBrains Mono and 1-click loading into the Analyzer.</p>
+      </div>
+      <div class="info-block">
+        <h3>Floating AI Pharmacist</h3>
+        <p>An on-demand clinical doubt clarification assistant providing patient-personalized mechanism breakdowns and
+          intake scheduling rules.</p>
+      </div>
+      <div class="info-block">
+        <h3>2D Molecular Attention Heatmap</h3>
+        <p>Graph Attention weights (<code>α ∈ [0, 1]</code>) highlight reactive functional groups—such as furanocoumarin
+          rings, 4-hydroxycoumarin lactones, β-keto chelation pockets, and ascorbate enediols—directly driving enzyme
+          binding or luminal complexation.</p>
+      </div>
+      <div class="info-block">
+        <h3>Hybrid Visual + Text Input</h3>
+        <p>Webcam capture identifies physical tablet imprints alongside a live, non-blocking Food / Beverage field so
+          clinicians or patients can run single-view multi-modal assessments.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =======================================================================
+       4. Drug-Food Interaction Detail Modal (SHAP & Alternatives)
+       ======================================================================= -->
+  <div class="explorer-modal-backdrop" id="explorer-detail-modal" hidden>
+    <div class="explorer-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-interaction-title">
+      <div class="explorer-modal-header">
+        <div>
+          <span class="eyebrow-tag" id="modal-eyebrow">CLINICAL INTERACTION MONOGRAPH</span>
+          <h2 class="explorer-modal-title" id="modal-interaction-title">Atorvastatin + Grapefruit</h2>
+        </div>
+        <button type="button" class="explorer-modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="explorer-modal-body" id="modal-body-content">
+        <!-- Dynamically rendered by DrugExplorerController -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=2.2.0"></script>
+</body>
+
+</html>
