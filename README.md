@@ -27,7 +27,6 @@ The platform integrates LightGBM, RDKit, TreeSHAP, FastAPI and Google Gemini int
 | Cheminformatics | RDKit |
 | Generative AI | Google Gemini |
 | Database | SQLite, SQLAlchemy |
-| Authentication | JWT, bcrypt |
 | Testing | Pytest |
 | Version Control | Git, GitHub |
 
